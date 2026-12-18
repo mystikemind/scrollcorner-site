@@ -10,7 +10,7 @@ export default function AboutPage() {
 
       <div className="space-y-6 text-white/60 leading-relaxed">
         <p>
-          ScrollCorner is an independent personal project: an experiment in what a fully automated news digest can look like.
+          ScrollCorner is an experiment in what a fully automated news digest can look like.
           It covers six areas — World News, Technology, Finance, Science, Entertainment, and Sports — and refreshes every few hours.
         </p>
 
