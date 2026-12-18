@@ -1,11 +1,16 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { CATEGORIES, CATEGORY_LABELS, CATEGORY_COLORS } from '@/lib/constants';
+
+// Today's date in the visitor's browser. Rendered empty at build time so the static HTML
+// never shows the (stale) build date and hydration doesn't mismatch.
+const subscribeNoop = () => () => {};
+const getToday = () => new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 
 export default function Header({ tickerText }: { tickerText: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const date = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  const date = useSyncExternalStore(subscribeNoop, getToday, () => '');
 
   return (
     <header className="sticky top-0 z-50">
@@ -33,6 +38,7 @@ export default function Header({ tickerText }: { tickerText: string }) {
             <span className="hidden lg:block text-xs text-white/30">{date}</span>
 
             <button
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               className="md:hidden text-white/50 hover:text-white p-1"
               onClick={() => setMenuOpen(!menuOpen)}
             >

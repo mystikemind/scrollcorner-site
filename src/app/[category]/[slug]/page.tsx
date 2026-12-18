@@ -102,14 +102,18 @@ export default async function ArticlePage({ params }: { params: Promise<{ catego
       </article>
 
       {/* Source */}
-      {article.source_url && (
-        <div className="border-t border-white/5 pt-4 mb-12">
+      <div className="border-t border-white/5 pt-4 mb-12 text-xs text-white/35 space-y-2">
+        <p>
+          This article was written by AI from a short summary of the original report and has not been reviewed by a human.{' '}
+          <Link href="/about" className="underline hover:text-white/60">How ScrollCorner works</Link>
+        </p>
+        {article.source_url && (
           <a href={article.source_url} target="_blank" rel="noopener noreferrer"
-            className="text-xs text-white/25 hover:text-white/50 transition-colors">
-            Source article →
+            className="inline-block text-white/50 hover:text-white transition-colors">
+            Read the original report →
           </a>
-        </div>
-      )}
+        )}
+      </div>
 
       {/* Related */}
       {related.length > 0 && (

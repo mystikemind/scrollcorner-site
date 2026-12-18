@@ -1,6 +1,6 @@
 export const metadata = {
-  title: 'About Us — ScrollCorner',
-  description: 'Learn about ScrollCorner, your source for daily news across world events, technology, finance, science, entertainment, and sports.',
+  title: 'About — ScrollCorner',
+  description: 'How ScrollCorner works: an automated, AI-assisted news digest covering world events, technology, finance, science, entertainment, and sports.',
 };
 
 export default function AboutPage() {
@@ -10,29 +10,46 @@ export default function AboutPage() {
 
       <div className="space-y-6 text-white/60 leading-relaxed">
         <p>
-          ScrollCorner is an independent digital news platform delivering daily coverage across six key areas: World News, Technology, Finance, Science, Entertainment, and Sports.
-        </p>
-        <p>
-          Our editorial team aggregates the most relevant stories from trusted global sources — including BBC News, Reuters, Al Jazeera, and Deutsche Welle — and presents them in a clear, concise format for busy readers.
-        </p>
-        <p>
-          We believe staying informed shouldn&apos;t be complicated. ScrollCorner exists to cut through the noise and surface the stories that matter, updated multiple times throughout the day.
+          ScrollCorner is an independent personal project: an experiment in what a fully automated news digest can look like.
+          It covers six areas — World News, Technology, Finance, Science, Entertainment, and Sports — and refreshes every few hours.
         </p>
 
         <div className="border-t border-white/10 pt-6">
-          <h2 className="text-lg font-bold text-white mb-3">Our Sources</h2>
+          <h2 className="text-lg font-bold text-white mb-3">How it works</h2>
           <p>
-            ScrollCorner draws on publicly available news feeds from internationally recognised outlets. All articles are independently edited and rewritten for our audience. We are not affiliated with any of our source publications.
+            There is no newsroom behind this site. An automated pipeline collects headlines from public news feeds,
+            filters them by topic, and removes duplicates. A large language model then writes each article from the
+            headline and the short summary the feed provides. Articles stay up for about a week before they are removed.
+          </p>
+        </div>
+
+        <div className="border-t border-white/10 pt-6">
+          <h2 className="text-lg font-bold text-white mb-3">Read with care</h2>
+          <p>
+            Every article on ScrollCorner is AI-generated and is not reviewed by a human before publishing. The model
+            works from a brief summary, so background, context, or details can be incomplete or wrong. Each article
+            links to its original report — treat that as the authoritative version, especially for anything you plan to
+            act on or share.
+          </p>
+        </div>
+
+        <div className="border-t border-white/10 pt-6">
+          <h2 className="text-lg font-bold text-white mb-3">Sources</h2>
+          <p>
+            Stories come from publicly available RSS feeds (primarily BBC News) and from NewsAPI, which aggregates
+            outlets such as AP, NPR, CNBC, and others. Images belong to their original publishers. ScrollCorner is not
+            affiliated with or endorsed by any of these organisations.
           </p>
         </div>
 
         <div className="border-t border-white/10 pt-6">
           <h2 className="text-lg font-bold text-white mb-3">Contact</h2>
           <p>
-            For enquiries, corrections, or partnership requests, reach us at{' '}
+            Spotted an error, or want something taken down? Email{' '}
             <a href="mailto:contact@scrollcorner.com" className="text-[#e63946] hover:underline">
               contact@scrollcorner.com
             </a>
+            .
           </p>
         </div>
       </div>

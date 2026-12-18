@@ -12,7 +12,6 @@ export default function ArticleCard({ article, size = 'medium' }: ArticleCardPro
   const label = CATEGORY_LABELS[article.category] || article.category;
   const href = `/${article.category.toLowerCase()}/${article.slug}`;
   const excerpt = article.body.replace(/\n+/g, ' ').slice(0, 140) + '…';
-  const date = new Date(article.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 
   if (size === 'hero') {
     return (

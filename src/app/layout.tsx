@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Header from '@/components/Header';
 import Script from 'next/script';
+import Link from 'next/link';
 import { getTickerText } from '@/lib/ticker';
 
 export const metadata: Metadata = {
@@ -43,13 +44,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         `}</Script>
         <footer className="border-t border-white/10 mt-16 py-8 text-center text-white/30 text-xs">
           <p>© {new Date().getFullYear()} ScrollCorner. All rights reserved.</p>
-          <p className="mt-1">News aggregated and edited for informational purposes.</p>
+          <p className="mt-1">Articles are AI-generated from public news reports. Always check the original source.</p>
           <div className="flex items-center justify-center gap-4 mt-3">
-            <a href="/about" className="hover:text-white transition-colors">About</a>
+            <Link href="/about" className="hover:text-white transition-colors">About</Link>
             <span>·</span>
-            <a href="/contact" className="hover:text-white transition-colors">Contact</a>
+            <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
             <span>·</span>
-            <a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a>
+            <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
           </div>
         </footer>
       </body>
